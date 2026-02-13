@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Heart | For You</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;400&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #c9184a;
+            --text-color: #fff0f3;
+            --bg-color: #0c0a0e;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: var(--bg-color);
+            background: radial-gradient(circle at center, #1a0b12 0%, #000000 100%);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Ambient Floating Particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 77, 109, 0.5);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 77, 109, 0.8);
+            animation: floatParticle 8s linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-10vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* Glass Card Container */
+        .card {
+            background: rgba(25, 10, 15, 0.4);
+            border: 1px solid rgba(255, 77, 109, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 2px;
+            text-align: center;
+            max-width: 600px;
+            width: 85%;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 2s ease-out forwards 0.5s;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card::before,
+        .card::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 1px solid rgba(255, 77, 109, 0.1);
+            position: absolute;
+            transition: all 0.5s ease;
+        }
+
+        .card::before {
+            top: -10px;
+            left: -10px;
+            border-width: 1px 0 0 1px;
+        }
+
+        .card::after {
+            bottom: -10px;
+            right: -10px;
+            border-width: 0 1px 1px 0;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, #ff758c, #ff4d6d, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.3);
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .heart-icon {
+            font-size: 2rem;
+            margin-top: 20px;
+            display: inline-block;
+            animation: pulse 3s infinite ease-in-out;
+            color: #ff4d6d;
+            text-shadow: 0 0 15px rgba(255, 77, 109, 0.6);
+        }
+
+        /* Close / Back Button */
+        .close-btn {
+            position: fixed;
+            top: 40px;
+            right: 40px;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 300;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-btn:hover {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .close-btn span {
+            font-size: 1.2rem;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+
+            .close-btn {
+                top: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="index.html" class="close-btn"><span>×</span> Close</a>
+
+    <!-- Background Music -->
+    <audio id="bg-music" autoplay loop>
+        <source src="Music/sundariye_vaa.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- Background particles -->
+    <div id="particles"></div>
+
+    <div class="card">
+        <h1>My Dearest,</h1>
+        <p>
+            In a world full of temporary things, you are a perpetual feeling.
+            Every moment with you feels like a beautiful dream I never want to wake up from.
+        </p>
+        <p>
+            You are my heart, my soul, and my forever.
+        </p>
+        <div class="heart-icon">❤</div>
+    </div>
+
+    <script>
+        // Try to autoplay music
+        window.addEventListener('load', () => {
+            const audio = document.getElementById('bg-music');
+            audio.play().catch(e => console.log("Autoplay blocked:", e));
+        });
+
+        // Simple JS to create atmospheric particles
+        const particleContainer = document.getElementById('particles');
+        const particleCount = 20;
+
+        for (let i = 0; i < particleCount; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            p.style.animationDelay = (Math.random() * 5) + 's';
+            p.style.opacity = Math.random() * 0.5 + 0.1;
+            particleContainer.appendChild(p);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="canvas-container"></div>
+
+    <div class="overlay">
+        <h1 class="title">Happy Valentine's Day!</h1>
+        <p class="subtitle">You make my heart beat faster every day.</p>
+        <button id="music-btn" class="interactive-btn">🎵 Play Music</button>
+    </div>
+
+    <!-- Hidden Photo Overlay -->
+    <div id="photo-overlay" class="hidden">
+        <button id="close-btn" class="close-btn">×</button>
+
+        <div class="photo-card-container">
+            <div class="photo-card" id="photo-card">
+                <div class="card-front">
+                    <img id="couple-photo" src="image/US.jpeg" alt="Together Forever">
+                    <p class="photo-caption">Together Forever ❤️</p>
+                </div>
+            </div>
+        </div>
+
+        <button id="love-btn" class="premium-btn">Open My Heart</button>
+    </div>
+
+    <!-- Love World Overlay (Hidden by Default) -->
+    <div id="love-world">
+        <button id="love-close-btn"><span>×</span> Close</button>
+
+        <div id="love-particles"></div>
+
+        <div class="love-card">
+            <h1>My Dearest,</h1>
+            <p>
+                In a world full of temporary things, you are a perpetual feeling.
+                Every moment with you feels like a beautiful dream I never want to wake up from.
+            </p>
+            <p>
+                You are my heart, my soul, and my forever.
+            </p>
+            <div class="heart-icon">❤</div>
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+        <source src="Music/sundariye_vaa.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
